@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+google-generativeai
+sentence-transformers
+faiss-cpu
+rank-bm25
+pydantic
+python-dotenv
+numpy

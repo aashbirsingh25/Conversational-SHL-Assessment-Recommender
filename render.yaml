@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shl-recommender
+    runtime: docker
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PORT
+        value: 8000
+    healthCheckPath: /health
+    buildCommand: ""
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
