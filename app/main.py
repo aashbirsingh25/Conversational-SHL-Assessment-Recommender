@@ -74,6 +74,11 @@ app.add_middleware(
 # Endpoints
 # ---------------------------------------------------------------------------
 
+@app.get("/")
+def read_root():
+    """Root endpoint for basic health checks (Render pings this by default)."""
+    return {"status": "ok", "service": "SHL Assessment Recommender"}
+
 @app.get("/health")
 async def health():
     """Readiness check. Returns {"status": "ok"} with HTTP 200."""
