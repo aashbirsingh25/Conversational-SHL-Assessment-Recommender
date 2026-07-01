@@ -14,8 +14,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY . .
 
-# Pre-build indexes at build time (faster cold starts)
-RUN python -c "from app.catalog import CatalogStore; CatalogStore.get_instance(); print('Catalog loaded')"
+# Optimize memory usage for Render Free Tier (512MB)
+ENV MALLOC_ARENA_MAX=2
+ENV OMP_NUM_THREADS=1
+
+# Pre-build indexes at build time to prevent OOM spikes on server startup
+RUN python -m scripts.build_index
 
 # Expose port
 EXPOSE 8000
